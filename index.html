@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Amharic Course · የአማርኛ ትምህርት</title>
+  <meta name="description" content="A beginner course in Amharic: 12 lessons with stories, pictures and sound.">
+  <meta name="theme-color" content="#1f6f5f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">የአማርኛ ትምህርት <span class="muted">Amharic Course</span></a>
+    <nav class="topnav">
+      <a href="#/manual">Grammar Manual</a>
+      <a href="#/review">Cumulative Review</a>
+      <a href="#/later">Review Later</a>
+      <a href="#/settings">Settings</a>
+    </nav>
+  </header>
+  <main id="app" class="container" aria-live="polite"><noscript>This page needs JavaScript. If you are looking at it inside a file viewer or an email, save it and open it in Chrome or Edge.</noscript></main>
+  <footer class="footer muted small">Offline · progress is saved in this browser · <a href="#/settings">back up your progress</a></footer>
+
+  <!-- Content files register themselves. Add a new lesson file here. -->
+  <script src="content/grammar-manual.js"></script>
+  <script src="content/verbs.js"></script>
+  <script src="content/lesson01.js"></script>
+  <script src="content/lesson02.js"></script>
+  <script src="content/lesson03.js"></script>
+  <script src="content/lesson04.js"></script>
+  <script src="content/lesson05.js"></script>
+  <script src="content/lesson06.js"></script>
+  <script src="content/lesson07.js"></script>
+  <script src="content/lesson08.js"></script>
+  <script src="content/lesson09.js"></script>
+  <script src="content/lesson10.js"></script>
+  <script src="content/lesson11.js"></script>
+  <script src="content/lesson12.js"></script>
+  <!-- Lessons in four sections: Vocabulary, Story, Grammar, Putting it together -->
+  <script src="content/chapter-kit.js"></script>
+  <script src="content/chapter01.js"></script>
+  <script src="content/chapter02.js"></script>
+  <script src="content/chapter03.js"></script>
+  <script src="content/chapter04.js"></script>
+  <script src="content/chapter05.js"></script>
+  <script src="content/chapter06.js"></script>
+  <script src="content/chapter07.js"></script>
+  <script src="content/chapter08.js"></script>
+  <script src="content/chapter09.js"></script>
+  <script src="content/chapter10.js"></script>
+  <script src="content/chapter11.js"></script>
+  <script src="content/chapter12.js"></script>
+  <!-- Goals, and the grammar in short -->
+  <script src="content/overviews.js"></script>
+
+  <!-- Engine -->
+  <script src="js/amharic.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/vocabtest.js"></script>
+  <script src="js/manual.js"></script>
+  <script src="audio/index.js"></script>
+  <script src="js/audio-key.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/listen.js"></script>
+  <!-- Pictures: the drawing tools, places and things, the picture stories, and the words -->
+  <script src="pictures/art.js"></script>
+  <script src="pictures/base.js"></script>
+  <script src="pictures/panels.js"></script>
+  <script src="pictures/stories.js"></script>
+  <script src="pictures/words.js"></script>
+  <script src="js/chapter.js"></script>
+  <script src="app.js"></script>
+  <script src="webapp.js"></script>
+  <script>if (!window.Store || !window.LESSONS) document.getElementById("app").textContent = "The course did not load completely. Check the internet connection and reload the page.";</script>
+</body>
+</html>
