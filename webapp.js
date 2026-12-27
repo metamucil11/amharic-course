@@ -6,13 +6,13 @@
   const bar = document.createElement("div"); bar.className = "soundbar small"; bar.hidden = true; main.parentNode.insertBefore(bar, main);
   const installed = () => root.matchMedia("(display-mode: standalone)").matches || nav.standalone === true;
   const canSave = "serviceWorker" in nav && "caches" in root;
-  let ask = null, packs = null, saved = false, busy = false, stop = false, message = "", help = false, closed = false;
+  let ask = null, packs = null, saved = false, busy = false, stop = false, message = "", help = false, closed = false, left = 0; // left: bytes of sound still to save
 
   const mb = n => Math.round(n / 1e6);
   async function missing() {
     if (!packs) packs = (await (await fetch("audio/packs.json")).json()).packs;
     const have = new Set((await (await caches.open(CACHE)).keys()).map(r => r.url));
-    return packs.filter(p => !have.has(new URL(p.file, document.baseURI).href));
+    const list = packs.filter(p => !have.has(new URL(p.file, document.baseURI).href)); left = list.reduce((a, p) => a + p.size, 0); return list;
   }
   async function look() { try { saved = (await missing()).length === 0; } catch (e) { saved = false; } draw(); }
 
@@ -51,7 +51,7 @@
     else add("span", saved ? "All the sound is saved on this device. The course works without internet. " : "Put the course on your home screen, and save the sound to use it without internet. ");
     if (wantInstall && !busy) add("button", "Install the course", "btn small", async () => { if (!ask) { help = true; message = ""; return draw(); } const a = ask; ask = null; a.prompt(); await a.userChoice; draw(); });
     if (busy) add("button", "Pause", "btn secondary small", () => { stop = true; });
-    else if (wantSound) add("button", "Save all the sound" + (packs ? " (" + mb(packs.reduce((a, p) => a + p.size, 0)) + " MB)" : ""), "btn small", download);
+    else if (wantSound) add("button", "Save all the sound" + (packs ? " (" + Math.max(1, mb(left)) + " MB)" : ""), "btn small", download);
     else if (settings && saved) add("button", "Delete the saved sound", "btn secondary small", remove);
     if (!settings && !busy) add("button", "Not now", "btn secondary small", () => { closed = true; draw(); });
   }

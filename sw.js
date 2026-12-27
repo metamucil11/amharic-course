@@ -1,7 +1,7 @@
 /* Keeps the course on the device, so that it opens without internet. Written by tools/make-website.js.
    Other courses may live at the same address, so only caches named "amharic-…" are touched. */
 "use strict";
-const SHELL = "amharic-shell-bfc929b4c5", SOUNDS = "amharic-sounds";
+const SHELL = "amharic-shell-c64ee8ef0f", SOUNDS = "amharic-sounds";
 const FILES = ["index.html","styles.css","content/grammar-manual.js","content/verbs.js","content/lesson01.js","content/lesson02.js","content/lesson03.js","content/lesson04.js","content/lesson05.js","content/lesson06.js","content/lesson07.js","content/lesson08.js","content/lesson09.js","content/lesson10.js","content/lesson11.js","content/lesson12.js","content/chapter-kit.js","content/chapter01.js","content/chapter02.js","content/chapter03.js","content/chapter04.js","content/chapter05.js","content/chapter06.js","content/chapter07.js","content/chapter08.js","content/chapter09.js","content/chapter10.js","content/chapter11.js","content/chapter12.js","content/overviews.js","js/amharic.js","js/store.js","js/ui.js","js/exercises.js","js/flashcards.js","js/vocabtest.js","js/manual.js","audio/index.js","js/audio-key.js","js/speech.js","js/listen.js","pictures/art.js","pictures/base.js","pictures/panels.js","pictures/stories.js","pictures/words.js","js/chapter.js","app.js","webapp.js","fonts/NotoSansEthiopic-Bold.ttf","fonts/NotoSansEthiopic-Regular.ttf","fonts/OFL.txt","icons/icon-192.png","icons/icon-512.png","manifest.webmanifest","audio/packs.json"];
 const at = p => new URL(p, self.registration.scope).href;
 
